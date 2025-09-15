@@ -1,0 +1,41 @@
+*{
+    padding: 0;
+    margin: 0;
+    color: aliceblue;
+}
+#navbar{
+    padding-top: 20px;
+    height:60px;
+    background-color:#0f1111;
+}
+#logo{
+    color:#f08804;
+    font-size: 25px;
+}
+a{
+    text-decoration:none;
+    margin-right:300px;
+}
+#id1,#id2,#id3{
+    height: 100px;
+    width: 100px;
+border: 2px solid black;
+display: inline-block;
+}
+#id1{
+    background-color: #f08804;
+}
+#id2{
+background-color: red;
+}
+#id3{
+background-color: blue;
+}
+main{
+    height: 900px;
+}
+footer {
+background-color: #0f1111;
+text-align: center;
+padding: 20px ;
+}

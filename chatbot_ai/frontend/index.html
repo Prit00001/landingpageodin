@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Space Help Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    #chat {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #aaa;
+      height: 300px;
+      overflow-y: scroll;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ask a Space Question</h1>
+  <input type="text" id="userInput" placeholder="Ask me anything about space" />
+  <button onclick="askBot()">Ask</button>
+  
+  <div id="chat"></div>
+
+  <script>
+    async function askBot() {
+      const input = document.getElementById("userInput").value;
+
+      const res = await fetch("http://127.0.0.1:8000/live-search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question: input })
+      });
+
+      const data = await res.json();
+
+      document.getElementById("chat").innerHTML += `
+        <p><b>You:</b> ${input}<br><b>Bot:</b> ${data.answer}</p>`;
+      
+      document.getElementById("userInput").value = "";
+    }
+  </script>
+</body>
+</html>
